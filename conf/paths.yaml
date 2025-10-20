@@ -1,0 +1,21 @@
+# Path Configuration - NO hard-coding!
+# Tất cả paths được centralized ở đây
+
+paths:
+  raw: "data/meta/raw"
+  bronze: "data/meta/bronze"
+  silver: "data/meta/silver"
+  gold: "data/meta/gold"
+
+# Table names - ALL 5 datasets
+tables:
+  - datasets
+  - users
+  - competitions
+  - kernels
+  - tags
+
+# File extensions
+file_formats:
+  input: "csv"
+  output: "parquet"

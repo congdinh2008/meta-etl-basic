@@ -1,0 +1,21 @@
+# Spark Configuration - Hardware: 8 CPU cores, 32GB RAM
+# Optimized cho local development với production-ready settings
+
+spark:
+  master: "local[7]"              # 7 cores cho Spark (1 core cho OS)
+  driver_memory: "8g"             # Driver memory (25% of 32GB)
+  executor_memory: "12g"          # Executor memory (37.5% of 32GB)
+  shuffle_partitions: 28          # 4x số cores
+  
+  # Advanced settings
+  adaptive_execution: true         # Enable adaptive query execution
+  broadcast_threshold: 10485760    # 10MB - Broadcast join threshold
+  compression: "snappy"            # Parquet compression codec
+  
+  # Memory management
+  memory_fraction: 0.8             # 80% memory cho execution + storage
+  storage_fraction: 0.3            # 30% of memory fraction cho storage
+  
+  # Optimization
+  coalesce_partitions: true        # Coalesce partitions sau shuffle
+  skew_join: true                  # Handle skewed joins
