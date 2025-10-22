@@ -102,13 +102,16 @@ def create_spark_session(app_name="Meta ETL", config_path=None):
         .config("spark.sql.adaptive.enabled", "true") \
         .config("spark.sql.adaptive.coalescePartitions.enabled", "true") \
         .config("spark.sql.adaptive.skewJoin.enabled", "true") \
-        .config("spark.sql.adaptive.advisoryPartitionSizeInBytes", "128MB") \
+        .config("spark.sql.adaptive.advisoryPartitionSizeInBytes", "64MB") \
         .config("spark.sql.autoBroadcastJoinThreshold", "10485760") \
         .config("spark.serializer", "org.apache.spark.serializer.KryoSerializer") \
         .config("spark.sql.parquet.compression.codec", "snappy") \
         .config("spark.sql.sources.partitionOverwriteMode", "dynamic") \
         .config("spark.memory.fraction", "0.8") \
         .config("spark.memory.storageFraction", "0.3") \
+        .config("spark.memory.offHeap.enabled", "true") \
+        .config("spark.memory.offHeap.size", "2g") \
+        .config("spark.sql.files.maxPartitionBytes", "128MB") \
         .config("spark.sql.session.timeZone", "UTC")
     
     spark = builder.getOrCreate()

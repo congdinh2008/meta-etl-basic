@@ -105,7 +105,12 @@ meta-etl-basic/
 │   │   ├── ingestion.py      # Generic ingestion (430 lines)
 │   │   └── validation.py     # Validation suite (470 lines)
 │   │
-│   ├── silver/               # Silver layer 🔜 Sprint 2
+│   ├── silver/               # Silver layer ✅ Sprint 2 (IN PROGRESS)
+│   │   ├── eda.py            # EDA framework (480 lines) ✅
+│   │   ├── quality.py        # Data quality (550 lines) ✅
+│   │   ├── cleaning.py       # Cleaning framework (590 lines) ✅
+│   │   └── validation.py     # Silver validation (540 lines) ✅
+│   │
 │   ├── gold/                 # Gold layer 🔜 Sprint 4
 │   └── utils/                # Utilities
 │
@@ -114,22 +119,25 @@ meta-etl-basic/
 │   └── paths.yaml            # Path configuration ✅
 │
 ├── 📂 notebooks/             # Jupyter notebooks ✅
-│   ├── 01_bronze_datasets.ipynb
-│   ├── 02_bronze_users.ipynb
-│   ├── 03_bronze_competitions.ipynb
-│   ├── 04_bronze_kernels.ipynb
-│   ├── 05_bronze_tags.ipynb
-│   └── 06_bronze_validation.ipynb
+│   ├── 01_bronze_datasets.ipynb          # ✅ Sprint 1
+│   ├── 02_bronze_users.ipynb             # ✅ Sprint 1
+│   ├── 03_bronze_competitions.ipynb      # ✅ Sprint 1
+│   ├── 04_bronze_kernels.ipynb           # ✅ Sprint 1
+│   ├── 05_bronze_tags.ipynb              # ✅ Sprint 1
+│   ├── 06_bronze_validation.ipynb        # ✅ Sprint 1
+│   ├── 07_eda_all_tables.ipynb           # ✅ Sprint 2
+│   └── 08_silver_cleaning_all_tables.ipynb # ✅ Sprint 2
 │
 ├── 📂 tests/                 # Unit tests 🔜
 ├── 📂 docs/                  # Documentation ✅
 │   └── planning_v2_*.md      # Comprehensive planning (8 files)
 │
 ├── 📄 SPRINT1_PROGRESS.md    # Sprint 1 status ✅ COMPLETE
+├── 📄 SPRINT2_PROGRESS.md    # Sprint 2 status 🔄 IN PROGRESS
 ├── 📄 README.md              # This file
 └── 📄 requirements.txt       # Python dependencies
 
-Total: ~4,730 lines of code across 13 files
+Total: ~7,890 lines of code across 21 files (+3,160 lines in Sprint 2)
 ```
 
 ---
@@ -264,15 +272,15 @@ Expected compression: 30-50% smaller than CSV
 - ✅ Self-referencing foreign keys
 - ✅ Batch processing (28M records)
 
-#### Sprint 2: Silver Layer 🔜 (20 hours)
-- Data cleaning strategies
-- Null handling per column type
-- Date/time normalization
-- String standardization
-- Deduplication logic
-- Data quality scoring
-- Outlier detection
-- EDA deep dives
+#### Sprint 2: Silver Layer � IN PROGRESS
+- ✅ EDA Framework (analyze_nulls, cardinality, distributions)
+- ✅ Data Quality Framework (null strategies, deduplication)
+- ✅ Cleaning Framework (5 table cleaners with quality flags)
+- ✅ Validation Framework (FK integrity, record counts)
+- 🔜 Advanced transformations (next phase)
+- 🔜 Date/time normalization
+- 🔜 String standardization
+- 🔜 Outlier detection
 
 #### Sprint 3: Silver Transformations 🔜 (16 hours)
 - Complex joins across tables
@@ -380,7 +388,35 @@ report = validate_bronze_layer(spark, expected_counts)
 
 See [SPRINT1_PROGRESS.md](SPRINT1_PROGRESS.md) for details.
 
-### 🔜 Sprint 2: Silver Layer - Data Cleaning (20 hours)
+### � Sprint 2: Silver Layer - Data Cleaning (IN PROGRESS)
+**Duration**: ~12h completed / 20h estimated  
+**Status**: 🔄 **60% COMPLETE**
+
+**Deliverables**:
+- ✅ `src/silver/eda.py` - Comprehensive EDA framework (480 lines)
+- ✅ `src/silver/quality.py` - Data quality module (550 lines)
+- ✅ `src/silver/cleaning.py` - Cleaning framework (590 lines)
+- ✅ `src/silver/validation.py` - Validation suite (540 lines)
+- ✅ `notebooks/07_eda_all_tables.ipynb` - EDA for 5 tables
+- ✅ `notebooks/08_silver_cleaning_all_tables.ipynb` - Unified cleaning
+- 🔜 Execute notebooks and validate results
+- 🔜 Generate Silver Parquet files
+
+**User Stories Completed**:
+- ✅ US-201: EDA Framework - All 5 Tables (3h)
+- ✅ US-202: Data Quality - Null Analysis (2h)
+- ✅ US-203: Data Quality - Duplicate Detection (2h)
+- ✅ US-204-208: Silver Cleaning - 5 Tables (9h framework)
+- ✅ US-209: Silver Validation Framework (2h)
+- 🔜 Execute and validate all cleaning workflows (4h remaining)
+
+**Key Features Implemented**:
+- **EDA Framework**: Statistical summaries, null analysis, cardinality, outliers
+- **Quality Framework**: Null strategies, duplicate detection, PK/FK validation
+- **Cleaning Functions**: Generic cleaners for all 5 tables with quality flags
+- **Validation Suite**: Record counts, PK integrity, FK integrity, data types
+
+### �🔜 Sprint 2: Silver Layer - Data Cleaning (20 hours)
 **Status**: Ready to start after Bronze ingestion
 
 **User Stories**:
